@@ -27,10 +27,18 @@
     // Native vector letterforms avoid raster clipping seams between the N and D.
     svg.innerHTML='<circle class="intro-ring" cx="512" cy="512" r="490" fill="none" stroke="#faf9f6" stroke-width="24"/><path class="intro-letter intro-letter-n" fill="#faf9f6" d="M182 310Q182 260 232 260H263Q286 260 300 282L386 414V310Q386 260 436 260H750Q810 260 810 320Q810 380 750 380H553Q506 380 506 427V617Q506 665 460 665H433Q407 665 390 640L303 507V615Q303 665 253 665H232Q182 665 182 615Z"/><path class="intro-letter intro-letter-d" fill="#faf9f6" fill-rule="evenodd" d="M585 400H651C790 400 874 475 874 586C874 706 790 774 651 774H351Q294 774 294 726Q294 680 351 680H474Q524 680 524 630V461Q524 400 585 400ZM646 508V690H660Q750 690 750 599Q750 508 660 508Z"/>';
     mark.append(svg);plane.append(mark);body.append(plane);
-    const cleanup=()=>plane.remove();
-    setTimeout(()=>plane.classList.add('is-pressed'),740);
-    setTimeout(()=>plane.classList.add('is-revealing'),940);
-    setTimeout(cleanup,1450);
+    root.classList.add('intro-running');
+    let finished=false;
+    const cleanup=()=>{
+      if(finished)return;finished=true;plane.remove();root.classList.remove('intro-running');
+      document.dispatchEvent(new Event('portfolio:intro-end'));
+    };
+    setTimeout(()=>plane.classList.add('is-pressed'),1400);
+    setTimeout(()=>{
+      plane.classList.add('is-revealing');
+      root.classList.remove('intro-running');document.dispatchEvent(new Event('portfolio:intro-end'));
+    },1650);
+    setTimeout(cleanup,2200);
     addEventListener('pageshow',event=>{if(event.persisted)cleanup();});
   }
   // Resize-only portrait fitting: preserve a measured gap under the title.
@@ -54,24 +62,7 @@
   addEventListener('scroll',()=>{if(!glassFrame)glassFrame=requestAnimationFrame(paintGlass);},{passive:true});
   addEventListener('resize',paintGlass);paintGlass();
 
-  // Fiasco-like rollover typography, but the link labels stay fully accessible.
-  document.querySelectorAll('.site-header #navigation > a').forEach(link => {
-    const label = link.textContent.trim();
-    if (!label) return;
-    const outer = document.createElement('span');
-    const rail = document.createElement('span');
-    outer.className = 'roll-viewport';
-    rail.className = 'roll-set';
-    const first = document.createElement('span');
-    const second = document.createElement('span');
-    first.textContent = label;
-    second.textContent = label;
-    second.setAttribute('aria-hidden', 'true');
-    rail.append(first, second);
-    outer.append(rail);
-    link.replaceChildren(outer);
-    link.setAttribute('aria-label', label);
-  });
+  // Keep menu labels stationary; CSS handles a restrained underline.
 
   // Media remains visible immediately; hover and scroll positioning stay active.
   // Animating the homepage hero images without touching the collision-safe orbit.
@@ -155,27 +146,63 @@
   document.fonts?.ready.then(requestPaint);
   requestPaint();
 
-  // Page-change curtain for internal multi-page navigation only.
-  if (!reduced) {
-    const wipe = document.createElement('div');
-    wipe.className = 'page-wipe';wipe.setAttribute('aria-hidden','true');
-    body.append(wipe);
-    let leaving = false;
-    document.addEventListener('click', e => {
-      const link=e.target.closest?.('a[href]');
-      if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || leaving) return;
-      if (link.target && link.target !== '_self') return;
-      if (link.hasAttribute('download')) return;
-      const href=link.getAttribute('href');
-      if(!href || href.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(href))return;
-      let destination;
-      try { destination=new URL(href,location.href); } catch (err) { return; }
-      if(destination.protocol!=='http:' && destination.protocol!=='https:')return;
-      if(destination.origin!==location.origin)return;
-      if(destination.pathname===location.pathname && destination.search===location.search)return;
-      e.preventDefault();leaving=true;root.classList.add('is-leaving');
-      setTimeout(()=>{ location.assign(destination.href); }, 520);
-    });
-    window.addEventListener('pageshow',()=>{ leaving=false;root.classList.remove('is-leaving'); });
+  // A soft, pointer-responsive light pool; portrait and folders stay in place.
+  if(portraitHero && finePointer.matches && !reduced){
+    const scene=portraitHero.querySelector('.portrait-scene');
+    let x=0,y=0,tx=0,ty=0,frame=0;
+    const draw=()=>{
+      x=lerp(x,tx,.07);y=lerp(y,ty,.07);
+      scene.style.setProperty('--halo-x',`${x.toFixed(2)}px`);
+      scene.style.setProperty('--halo-y',`${y.toFixed(2)}px`);
+      frame=Math.abs(x-tx)+Math.abs(y-ty)>.15?requestAnimationFrame(draw):0;
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(draw);};
+    portraitHero.addEventListener('pointermove',event=>{
+      const box=portraitHero.getBoundingClientRect();
+      tx=((event.clientX-box.left)/box.width-.5)*55;
+      ty=((event.clientY-box.top)/box.height-.5)*32;schedule();
+    },{passive:true});
+    portraitHero.addEventListener('pointerleave',()=>{tx=0;ty=0;schedule();});
   }
+  // Small magnetic pull on action buttons only, never on media or navigation.
+  if(finePointer.matches && !reduced){
+    document.querySelectorAll('.video-play,.contact-links .button').forEach(button=>{
+      button.addEventListener('pointermove',event=>{
+        const b=button.getBoundingClientRect();
+        button.style.setProperty('--pull-x',`${clamp((event.clientX-b.left-b.width/2)*.08,-5,5)}px`);
+        button.style.setProperty('--pull-y',`${clamp((event.clientY-b.top-b.height/2)*.1,-4,4)}px`);
+      },{passive:true});
+      button.addEventListener('pointerleave',()=>{button.style.setProperty('--pull-x','0px');button.style.setProperty('--pull-y','0px');});
+    });
+  }
+  // Draw a quiet divider as the full biography enters the viewport.
+  const bio=document.querySelector('.about-section');
+  if(bio && !reduced && 'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting){bio.classList.add('is-in-view');observer.disconnect();}
+    },{threshold:.12});observer.observe(bio);
+  }
+  // Text-only entrances: images and video frames never receive reveal classes.
+  if(!reduced && 'IntersectionObserver' in window){
+    const targets=[...document.querySelectorAll('main h1,main h2,main p')]
+      .filter(el=>!el.closest('.video-overlay,.lightbox') && el.textContent.trim());
+    targets.forEach(el=>el.classList.add('text-rise','text-rise-pending'));
+    let started=false;
+    const startText=()=>{
+      if(started)return;started=true;
+      const observer=new IntersectionObserver(entries=>{
+        entries.filter(entry=>entry.isIntersecting).forEach((entry,i)=>{
+          entry.target.style.setProperty('--rise-delay',`${Math.min(i*75,225)}ms`);
+          entry.target.classList.remove('text-rise-pending');observer.unobserve(entry.target);
+        });
+      },{threshold:.04,rootMargin:'0px 0px -24px 0px'});
+      targets.forEach(el=>observer.observe(el));
+    };
+    if(root.classList.contains('intro-running'))document.addEventListener('portfolio:intro-end',startText,{once:true});
+    else startText();
+    addEventListener('pageshow',event=>{
+      if(event.persisted)targets.forEach(el=>el.classList.remove('text-rise-pending'));
+    });
+  }
+  // Internal links use native navigation, with no overlay or artificial delay.
 })();

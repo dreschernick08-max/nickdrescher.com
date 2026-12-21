@@ -679,3 +679,100 @@ body[data-page="photo"] main,body[data-page="projects"] main,body[data-page="bts
 .gallery-poster .poster-letterbox{display:flex;justify-content:center;align-items:center;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
 .gallery-poster .poster-artwork{height:100%;width:auto;aspect-ratio:1132/1600;flex:none}
 .gallery-poster .poster-artwork>img{aspect-ratio:auto;transform:none}
+
+/* Uninterrupted galleries: image frames meet without labels or gutters. */
+.gallery{gap:0;padding:0;margin:0;align-items:start}
+.gallery-item{margin:0!important;line-height:0}
+.gallery-item img,.gallery-item>span{display:block}
+.gallery-label,.scroll-progress,.page-wipe{display:none!important}
+.lightbox figcaption:empty{display:none}
+.software-controls{justify-content:flex-end}
+.desktop-folder{animation-duration:6.8s}
+@keyframes folder-float{
+ 0%,100%{transform:translate(0,0) rotate(var(--folder-turn))}
+ 25%{transform:translate(6px,-12px) rotate(calc(var(--folder-turn) + 2deg))}
+ 50%{transform:translate(0,-25px) rotate(calc(var(--folder-turn) + 5deg))}
+ 75%{transform:translate(-6px,-12px) rotate(calc(var(--folder-turn) + 2deg))}
+}
+@media(prefers-reduced-motion:reduce){.desktop-folder{animation:none}}
+
+/* A longer logo entrance, with soft overshoot and time to read the monogram. */
+.logo-click-intro{transition:opacity .65s ease}
+.logo-click-intro .logo-arrival-mark{transition:transform .6s cubic-bezier(.2,.75,.25,1),opacity .6s ease}
+.logo-click-intro .logo-arrival-mark svg{animation:nd-mark-bounce 1.65s cubic-bezier(.2,.75,.25,1) both}
+.intro-ring{animation-duration:1.2s}
+.intro-letter-n{animation:nd-letter-bounce-up 1.2s .12s both}
+.intro-letter-d{animation:nd-letter-bounce-down 1.2s .36s both}
+.logo-click-intro.is-pressed .logo-arrival-mark{transform:scale(.88)}
+@keyframes nd-mark-bounce{
+ 0%{transform:translateY(20px) scale(.86)}
+ 48%{transform:translateY(-6px) scale(1.045)}
+ 70%{transform:translateY(3px) scale(.985)}
+ 86%{transform:translateY(-1px) scale(1.008)}
+ 100%{transform:translateY(0) scale(1)}
+}
+@keyframes nd-letter-bounce-up{
+ 0%{opacity:0;transform:translateY(45px) rotate(-7deg)}
+ 55%{opacity:1;transform:translateY(-12px) rotate(2deg)}
+ 78%{opacity:1;transform:translateY(4px) rotate(-1deg)}
+ 100%{opacity:1;transform:translateY(0) rotate(0)}
+}
+@keyframes nd-letter-bounce-down{
+ 0%{opacity:0;transform:translateY(-45px) rotate(7deg)}
+ 55%{opacity:1;transform:translateY(12px) rotate(-2deg)}
+ 78%{opacity:1;transform:translateY(-4px) rotate(1deg)}
+ 100%{opacity:1;transform:translateY(0) rotate(0)}
+}
+/* Independent scale keeps the hover response smooth while the folders float. */
+.desktop-folder{scale:1;transition:scale .35s cubic-bezier(.2,.75,.25,1)}
+@media(hover:hover) and (pointer:fine){.desktop-folder:hover{scale:.95}}
+.desktop-folder:active{scale:.95}
+.desktop-folder:focus-visible{outline:2px solid #c3d9f2;outline-offset:7px}
+.motion-enabled main .text-rise{opacity:1;translate:0 0;transition:opacity .85s ease var(--rise-delay,0ms),translate .95s cubic-bezier(.2,.75,.25,1) var(--rise-delay,0ms)}
+.motion-enabled main .text-rise-pending{opacity:0;translate:0 24px}
+@media(prefers-reduced-motion:reduce){
+ .motion-enabled main .text-rise,.motion-enabled main .text-rise-pending{opacity:1;translate:none;transition:none}
+ .desktop-folder{transition:none}
+}
+
+/* Calm navigation: fixed labels and a fine underline, no type roll or rotation. */
+.site-header nav>a{overflow:visible}
+.site-header nav>a:after{bottom:-5px;transform-origin:left;transition:transform .35s var(--motion-ease);opacity:.55}
+.site-header nav>a:hover:after,.site-header nav>a:focus-visible:after,.site-header nav>a[aria-current]:after{transform:scaleX(1)}
+.site-header .logo{transform:none;scale:1;transition:scale .3s var(--motion-ease)}
+.site-header .logo:hover,.site-header .logo:focus-visible{transform:none;scale:.96}
+.site-header .logo:active{transform:none;scale:.91}
+/* Folders are steady again: only the hover/press response changes their scale. */
+.desktop-folder{animation:none;will-change:auto;transform:rotate(var(--folder-turn))}
+/* Keep every photo frame geometrically stable, including the cropped flower art. */
+.gallery-item{aspect-ratio:16/9;overflow:hidden;background:#e8e7e3;transition:none;transform:none}
+.gallery-item>img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.gallery-item>.flower-artwork,.gallery-item>.poster-letterbox{width:100%;height:100%;aspect-ratio:auto}
+.gallery-item,.gallery-item img,.gallery-item:hover,.gallery-item:hover img{animation:none;transition:none;filter:none;transform:none;opacity:1}
+.gallery-item .flower-artwork>img{height:111.111112%;top:-5.555556%;object-fit:cover}
+.gallery-poster{background:#000}
+/* Shorter, less springy logo: about two seconds from entry to page. */
+.logo-click-intro{transition:opacity .5s ease}
+.logo-click-intro .logo-arrival-mark{transition:transform .5s var(--motion-ease),opacity .5s ease}
+.logo-click-intro .logo-arrival-mark svg{animation:nd-mark-settle 1s var(--motion-ease) both}
+.intro-ring{animation-duration:.85s}
+.intro-letter-n{animation:nd-n-settle .85s .06s var(--motion-ease) both}
+.intro-letter-d{animation:nd-d-settle .85s .2s var(--motion-ease) both}
+@keyframes nd-mark-settle{from{transform:translateY(10px) scale(.94)}to{transform:translateY(0) scale(1)}}
+.portrait-scene:before{transform:translate(var(--halo-x,0px),var(--halo-y,0px));will-change:transform}
+.about-copy>p{font-size:clamp(18px,2vw,26px);line-height:1.65;margin-bottom:28px}
+.about-copy>p:last-child{margin-bottom:0}
+.about-top:after{content:'';display:block;height:1px;background:currentColor;opacity:.18;margin-top:36px;transform:scaleX(.12);transform-origin:left;transition:transform 1.4s var(--motion-ease)}
+.about-section.is-in-view .about-top:after{transform:scaleX(1)}
+.video-play,.contact-links .button{translate:var(--pull-x,0px) var(--pull-y,0px);transition:translate .35s var(--motion-ease),background .3s,color .3s,box-shadow .3s;transform:none}
+.video-play:hover{transform:none;box-shadow:0 8px 25px #0002,inset 0 1px 0 #fffc}
+.video-play .play-icon{transition:translate .3s var(--motion-ease)}
+.video-play:hover .play-icon{translate:2px 0}
+.faq summary{transition:padding-left .35s var(--motion-ease),color .3s}
+@media(hover:hover){.faq summary:hover{padding-left:10px}.software-item:hover img{translate:0 -4px}.software-item img{transition:translate .35s var(--motion-ease)}}
+@media(max-width:650px){.about-copy>p{font-size:18px;line-height:1.65}}
+@media(prefers-reduced-motion:reduce){
+ .portrait-scene:before{transform:none;will-change:auto}
+ .about-top:after{transform:none;transition:none}
+ .site-header .logo,.video-play,.contact-links .button,.faq summary,.software-item img{transition:none;translate:none}
+}

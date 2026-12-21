@@ -7,17 +7,6 @@ menu.addEventListener('click', () => { const open = nav.classList.toggle('is-ope
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if ('IntersectionObserver' in window && !reduceMotion) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.remove('is-pending'); observer.unobserve(entry.target); }
-  }), { threshold: 0.06 });
-  document.querySelectorAll('.reveal').forEach(element => {
-    if(element.matches('img,video,iframe,.video-shell') || element.querySelector('img,video,iframe,.video-shell')) return;
-    // Never hide content already visible or an element taller than the viewport.
-    if (element.getBoundingClientRect().top > innerHeight * .9) element.classList.add('is-pending');
-    observer.observe(element);
-  });
-}
 // Scroll motion uses native scrolling and one animation frame per update.
 // No wheel interception: keyboard, touch and browser scrolling remain native.
 const hero = document.querySelector('.scroll-hero');
@@ -53,7 +42,7 @@ const mix = (a,b,t) => a + (b-a)*t;
 let scheduled = false;
 function updateMotion() {
   const max = document.documentElement.scrollHeight - innerHeight;
-  document.querySelector('.scroll-progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+
   if (!reduceMotion && rail && !railManual && innerWidth > 650) {
     const rect = railSection.getBoundingClientRect();
     const t = clamp((innerHeight-rect.top)/(innerHeight+rect.height));
@@ -82,7 +71,7 @@ function showImage() {
   dialog.querySelector('figure').classList.toggle('flower-lightbox', Boolean(source.closest('.flower-artwork')));
   dialog.querySelector('figure img').src = source.src;
   dialog.querySelector('figure img').alt = source.alt;
-  dialog.querySelector('figcaption').textContent = `${source.alt} · ${currentIndex + 1} / ${currentGroup.length}`;
+  dialog.querySelector('figcaption').textContent = '';
   dialog.querySelectorAll('.lightbox-prev,.lightbox-next').forEach(button => { button.hidden = currentGroup.length < 2; });
 }
 document.querySelectorAll('[data-gallery]').forEach(button => button.addEventListener('click', () => {
@@ -124,7 +113,7 @@ document.querySelector('[data-reset-video]').addEventListener('click', () => {
 // The repeated logo group makes the loop seamless; no app data leaves the browser.
 const softwareSection=document.querySelector('.software-section');
 if(softwareSection){
- // Fill wide screens without gaps and keep the travel speed at 42 px/second.
+ // Preserve desktop speed; mobile travels twice as fast across its narrow viewport.
  const viewport=softwareSection.querySelector('.software-viewport');
  const track=softwareSection.querySelector('.software-track');
  const groups=[...softwareSection.querySelectorAll('.software-group')];
@@ -137,7 +126,8 @@ if(softwareSection){
     const copy=item.cloneNode(true);copy.setAttribute('aria-hidden','true');group.append(copy);
    });
   });
-  track.style.setProperty('--software-duration',`${groups[0].scrollWidth/42}s`);
+  const pixelsPerSecond=matchMedia('(max-width:650px)').matches?84:42;
+  track.style.setProperty('--software-duration',`${groups[0].scrollWidth/pixelsPerSecond}s`);
  }
  sizeSoftwareStrip();
  if('ResizeObserver' in window)new ResizeObserver(sizeSoftwareStrip).observe(viewport);

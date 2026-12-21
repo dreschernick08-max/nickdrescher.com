@@ -58,40 +58,120 @@
   ],
   "projects": [
     {
+      "slug": "spider-man",
+      "name": "Spider-Man",
+      "title": "Meine erste Blender-Animation",
+      "category": "3D Animation",
+      "year": "2026",
+      "image": "assets/images/spider-man-cover.jpg",
+      "cover": "assets/images/spider-man-cover.jpg",
+      "video": "assets/videos/spider-man.mp4",
+      "note": "",
+      "bts": [
+        "assets/images/spider-man-bts.webp"
+      ],
+      "anchor": "project-spider-man"
+    },
+    {
       "id": "mqTAhIuRZfw",
       "title": "Creative Case Study Elaria 2026",
       "image": "assets/images/project-01.jpg",
-      "note": ""
+      "note": "",
+      "name": "Elaria",
+      "bts": [
+        "assets/images/bts-01.jpg",
+        "assets/images/bts-02.jpg"
+      ],
+      "slug": "elaria",
+      "category": "Creative Case Study",
+      "year": "2026",
+      "cover": "assets/images/gallery-elaria.jpg",
+      "anchor": "project-1"
     },
     {
       "id": "WPClbhvNjLg",
       "title": "Travel Film 2026",
       "image": "assets/images/project-02.jpg",
-      "note": ""
+      "note": "",
+      "name": "Venice, Italy",
+      "bts": [],
+      "slug": "venice",
+      "category": "Travel Film",
+      "year": "2026",
+      "cover": "assets/images/gallery-venice.jpg",
+      "anchor": "project-2"
     },
     {
       "id": "Y76H__T5fqM",
       "title": "Short Film – Videowettbewerb 2026",
       "image": "assets/images/project-03.jpg",
-      "note": "Sonderpreis: Beste visuelle Umsetzung – ASM"
+      "note": "Sonderpreis: Beste visuelle Umsetzung – ASM",
+      "name": "Das Spiel der Rente",
+      "bts": [
+        "assets/images/bts-03.jpg",
+        "assets/images/bts-04.jpg",
+        "assets/images/bts-05.jpg",
+        "assets/images/bts-06.jpg",
+        "assets/images/bts-07.jpg",
+        "assets/images/bts-08.jpg",
+        "assets/images/bts-09.jpg",
+        "assets/images/bts-10.jpg"
+      ],
+      "slug": "das-spiel-der-rente",
+      "category": "Kurzfilm",
+      "year": "2026",
+      "cover": "assets/images/gallery-das-spiel-der-rente.jpg",
+      "awards": [
+        "assets/images/rente-urkunde-1.webp",
+        "assets/images/rente-urkunde-2.webp",
+        "assets/images/rente-preisverleihung.webp"
+      ],
+      "award_text": "Potsdamer Schulfilmpreis 2026 – Bester Film außerhalb der Kategorien (Auszeichnung für den Film / das Team).",
+      "anchor": "project-3"
     },
     {
       "id": "N5UHArc9VjE",
       "title": "Short Film 2026",
       "image": "assets/images/project-04.jpg",
-      "note": ""
+      "note": "",
+      "name": "Do It Yourself",
+      "bts": [],
+      "slug": "do-it-yourself",
+      "category": "Kurzfilm",
+      "year": "2026",
+      "cover": "assets/images/gallery-do-it-yourself.jpg",
+      "anchor": "project-4"
     },
     {
       "id": "CeFhH4TbJ9Y",
       "title": "Short Film 2026",
       "image": "assets/images/project-05.jpg",
-      "note": ""
+      "note": "",
+      "name": "Surprise",
+      "bts": [],
+      "slug": "surprise",
+      "category": "Kurzfilm",
+      "year": "2026",
+      "cover": "assets/images/gallery-surprise.jpg",
+      "anchor": "project-5"
     },
     {
       "id": "7Pg0orLN0O0",
       "title": "Imagefilm Agentur Schweiger 2023",
       "image": "assets/images/project-06.jpg",
-      "note": ""
+      "note": "",
+      "name": "Agentur Schweiger",
+      "bts": [
+        "assets/images/bts-15.jpg",
+        "assets/images/bts-16.jpg",
+        "assets/images/bts-17.jpg",
+        "assets/images/bts-18.jpg"
+      ],
+      "slug": "agentur-schweiger",
+      "category": "Imagefilm",
+      "year": "2023",
+      "cover": "assets/images/gallery-agentur-schweiger.jpg",
+      "anchor": "project-6"
     }
   ],
   "about": [
@@ -349,6 +429,70 @@
     "assets/images/set-full.jpg": [
       1600,
       1066
+    ],
+    "assets/images/gallery-elaria.jpg": [
+      1280,
+      720
+    ],
+    "assets/images/nick-low-angle-cutout.png": [
+      1726,
+      911
+    ],
+    "assets/images/gallery-surprise.jpg": [
+      1280,
+      720
+    ],
+    "assets/images/gallery-do-it-yourself.jpg": [
+      1280,
+      720
+    ],
+    "assets/images/nick-portrait-cutout.png": [
+      1359,
+      1157
+    ],
+    "assets/images/spider-man-cover.jpg": [
+      1600,
+      900
+    ],
+    "assets/images/gallery-agentur-schweiger.jpg": [
+      1280,
+      720
+    ],
+    "assets/images/spider-man-bts.webp": [
+      2048,
+      1330
+    ],
+    "assets/images/gallery-das-spiel-der-rente.jpg": [
+      1280,
+      720
+    ],
+    "assets/images/nick-color-cutout.png": [
+      1122,
+      1402
+    ],
+    "assets/images/gallery-venice.jpg": [
+      1280,
+      720
+    ],
+    "assets/images/rente-urkunde-2.webp": [
+      1028,
+      1524
+    ],
+    "assets/images/nick-complete-shoulders.png": [
+      1312,
+      1199
+    ],
+    "assets/images/rente-preisverleihung.webp": [
+      1536,
+      2048
+    ],
+    "assets/images/rente-urkunde-1.webp": [
+      988,
+      1440
+    ],
+    "assets/images/camera-hand.png": [
+      1024,
+      1536
     ]
   },
   "hero_set": "assets/images/set-full.jpg",
