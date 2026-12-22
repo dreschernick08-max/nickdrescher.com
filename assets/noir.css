@@ -177,3 +177,11 @@ body.noir-page{position:relative;background:radial-gradient(ellipse at 9% 40%,#3
 @media(max-width:760px){.hero-copy{margin-top:-20px}.partner-row{margin:0 auto 23px;gap:7px}.partner-logos{gap:14px;scale:.9;transform-origin:center}}
 @media(max-height:650px){.partner-row{margin:0 auto 16px}}
 @media(max-height:540px){.hero-copy{margin-top:0}.noir-home .noir-hero{min-height:320px}}
+
+/* Original supplied assets; the MSB filter maps its blue strokes to white
+   and converts the white background to zero alpha. */
+.partner-logo{background-position:center;background-size:contain;background-repeat:no-repeat;filter:none;mix-blend-mode:normal;clip-path:none}
+.partner-schweiger{background-image:url('partners/schweiger.webp')}
+.partner-mth{background-image:url('partners/mth.webp')}
+.partner-msb{background-image:url('partners/msb.webp');filter:url(#msb-white);background-size:45px auto}
+.partner-fourth{background-size:61px 61px}
