@@ -147,4 +147,33 @@ body.noir-page{position:relative;background:radial-gradient(ellipse at 9% 40%,#3
 .noir-page .contact-portrait::before{inset:-26% -35% -35% -32%;background:radial-gradient(ellipse at 56% 48%,#ffffff0d 0%,#ffffff08 33%,#ffffff03 58%,transparent 82%);z-index:-2}
 .noir-page .contact-portrait::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h180v180H0z' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:radial-gradient(ellipse at 60% 48%,black,transparent 82%);-webkit-mask-image:radial-gradient(ellipse at 60% 48%,black,transparent 82%);mix-blend-mode:soft-light}
 
+/* Quiet collaboration marks, separate from the moving software strip. */
+.partner-row{display:flex;flex-direction:column;align-items:center;gap:12px;margin:40px auto 0}
+.partner-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#b1b1b1}
+.partner-logos{display:flex;gap:clamp(22px,3vw,42px);align-items:center;justify-content:center;isolation:isolate}
+.partner-logo{display:block;flex:none;background-image:url('partners/banner.webp');background-repeat:no-repeat;filter:grayscale(1) contrast(3);mix-blend-mode:screen;opacity:.72;transition:opacity .25s ease,filter .25s ease}
+.partner-logo:hover{opacity:1}
+.partner-schweiger{width:125px;height:40px;background-size:1638.4px 409.6px;background-position:-734.4px -285.6px}
+.partner-mth{width:46px;height:43px;background-size:1024px 256px;background-position:-563px -169px}
+.partner-msb{width:54px;height:41px;background-size:1228.8px 307.2px;background-position:-770.4px -208.2px}
+.partner-fourth{width:51px;height:38px;background-size:1136.64px 284.16px;background-position:-777.6px -191.5px}
+@media(max-width:760px){.partner-row{margin-top:25px;gap:8px}.partner-logos{gap:14px;scale:.86;transform-origin:center}.hero-copy{margin-top:-55px}}
+@media(max-height:650px){.partner-row{margin-top:18px}}
+@media(max-height:540px){.hero-socials{margin-top:12px}}
+.partner-logos{isolation:auto}
+.partner-fourth{clip-path:polygon(0 0,65% 0,65% 23%,100% 29%,100% 100%,0 100%)}
+
 .noir-page-title h1,.noir-page-title h1 em{letter-spacing:-.055em}
+
+/* A compact set of references above the name, quiet and stationary. */
+.partner-row{margin:0 auto 30px;gap:9px}
+.partner-label{font-size:9px;letter-spacing:.13em;color:#a6a6a6}
+.partner-logos{gap:clamp(16px,2.1vw,28px);scale:none;isolation:auto}
+.partner-logo{opacity:.74}
+.partner-schweiger{width:88px;height:29px;background-size:1155.072px 288.768px;background-position:-517.728px -201.324px}
+.partner-mth{width:33px;height:31px;background-size:734.609px 183.652px;background-position:-403.891px -121.239px}
+.partner-msb{width:38px;height:29px;background-size:864.711px 216.178px;background-position:-542.133px -146.511px}
+.partner-fourth{width:38px;height:31px;background-image:url('partners/emblem.webp');background-size:61px 61px;background-position:center;filter:none;mix-blend-mode:normal;clip-path:none}
+@media(max-width:760px){.hero-copy{margin-top:-20px}.partner-row{margin:0 auto 23px;gap:7px}.partner-logos{gap:14px;scale:.9;transform-origin:center}}
+@media(max-height:650px){.partner-row{margin:0 auto 16px}}
+@media(max-height:540px){.hero-copy{margin-top:0}.noir-home .noir-hero{min-height:320px}}
