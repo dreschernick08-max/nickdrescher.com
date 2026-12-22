@@ -21,7 +21,7 @@ def social_link(name,url,label):
     return f'<a class="social-icon" href="{e(url,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{e(label)}" title="{e(label)}">{social_icon(name)}</a>'
 def socials():
     links=''.join(social_link(name,D['social'][name],label) for name,label in [('instagram','Instagram'),('linkedin','LinkedIn'),('youtube','YouTube')] if D['social'].get(name))
-    return f'<div class="contact-links">{links}<a class="archive-link" href="@/bts/index.html">Behind the Scenes ↗</a></div>'
+    return f'<div class="contact-links">{links}</div>'
 
 bio=(D['about'][0].replace('<p>','<p>Hi, ich bin Nick Drescher, ',1)+''.join(D['about'][1:])).replace('<br/><br/>','')
 info=f'<div class="info-content"><h2 id="info-title">Nick Drescher</h2><div class="bio">{bio}</div>{socials()}</div>'
@@ -33,9 +33,9 @@ def page(key,title,body):
     nav=''.join(f'<a href="{prefix}{url}" class="glass-control{" current" if key==name else ""}"{" aria-current=page" if key==name else ""}>{label}</a>' for name,url,label in links)
     body_class='noir-page noir-'+(key or 'home')+(' content-page' if key else '')
     html=f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0e10"><meta name="description" content="Filmportfolio von Nick Drescher."><title>{e(title)} | Nick Drescher</title><link rel="icon" href="{prefix}assets/images/logo.png"><link rel="stylesheet" href="{prefix}assets/gallery.css?v=noir1"><script src="{prefix}assets/gallery.js?v=noir1" defer></script><link rel="stylesheet" href="{prefix}assets/noir.css?v=noir1"><script src="{prefix}assets/noir.js?v=noir1" defer></script></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0e10"><meta name="description" content="Filmportfolio von Nick Drescher."><title>{e(title)} | Nick Drescher</title><link rel="icon" href="{prefix}assets/images/logo.png"><link rel="stylesheet" href="{prefix}assets/gallery.css?v=noir2"><script src="{prefix}assets/gallery.js?v=noir2" defer></script><link rel="stylesheet" href="{prefix}assets/noir.css?v=noir2"><script src="{prefix}assets/noir.js?v=noir2" defer></script></head>
 <body class="{body_class}">
-<header class="header"><a class="brand" href="{home}" aria-label="Nick Drescher – Startseite"><img src="{prefix}assets/images/logo.png" alt="Nick Drescher"></a><nav class="glass-nav" aria-label="Navigation">{nav}</nav><a class="glass-control glass-contact" href="{prefix}contact/index.html" aria-label="Contact" data-info>Contact <span aria-hidden="true">↗</span></a></header>
+<header class="header"><a class="brand" href="{home}" aria-label="Nick Drescher – Startseite"><img src="{prefix}assets/images/logo.png" alt="Nick Drescher"></a><nav class="glass-nav" aria-label="Navigation"><span class="glass-indicator" aria-hidden="true"></span>{nav}</nav><a class="glass-control glass-contact" href="{prefix}contact/index.html" aria-label="Contact" data-info>Contact <span aria-hidden="true">↗</span></a></header>
 <main id="main">{body.replace('@/',prefix)}</main>
 <footer class="footer"><div><a href="{prefix}impressum/index.html">Impressum</a><a href="{prefix}datenschutz/index.html">Datenschutz</a></div></footer>
 <dialog id="project-dialog" class="modal" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title"></h2><button class="close" type="button" data-close aria-label="Projekt schließen"><span class="close-icon" aria-hidden="true"></span></button></div><div class="modal-content" id="project-content"></div></dialog>
@@ -70,9 +70,9 @@ def board():
 
 def home():
     links=''.join(social_link(name,D['social'][name],label) for name,label in [('instagram','Instagram'),('linkedin','LinkedIn'),('youtube','YouTube')] if D['social'].get(name))
-    software=[('davinci-resolve.svg','DaVinci Resolve'),('blender.svg','Blender'),('after-effects.svg','After Effects'),('photoshop.svg','Photoshop'),('premiere-pro.svg','Premiere Pro'),('cinema-4d.svg','Cinema 4D')]
-    apps=''.join(f'<div class="software"><img src="@/assets/software/{f}" alt="{n}"><span>{n}</span></div>' for f,n in software)
-    return f'<section class="noir-hero"><div class="hero-copy"><h1>Nick Drescher<span>aka <em>nick.grafik.</em></span></h1><p>Film. Fotografie. Visuelle Gestaltung.</p><a class="glass-control glass-cta" href="@/projects/index.html">Explore my work <span aria-hidden="true">↗</span></a></div><div class="hero-socials">{links}</div></section><div class="software-row" aria-label="Software">{apps}</div>'
+    software=[('davinci-resolve.svg','DaVinci Resolve Studio'),('blender.svg','Blender'),('after-effects.svg','After Effects'),('photoshop.svg','Photoshop'),('premiere-pro.svg','Premiere Pro'),('cinema-4d.svg','Cinema 4D'),('figma.svg','Figma'),('illustrator.svg','Illustrator'),('indesign.svg','InDesign'),('canva.svg','Canva'),('affinity.png','Affinity'),('chatgpt.svg','ChatGPT')]
+    apps=''.join(f'<div class="software"><img src="@/assets/software/{f}" alt="" width="32" height="32"><span>{n}</span></div>' for f,n in software)
+    return f'<section class="noir-hero"><div class="hero-copy"><h1>Nick Drescher<span>aka <em>nick.grafik.</em></span></h1><p>Film. Fotografie. Visuelle Gestaltung.</p><a class="glass-control glass-cta" href="@/projects/index.html">Explore my work <span aria-hidden="true">↗</span></a></div><div class="hero-socials">{links}</div></section><div class="software-row" aria-label="Software"><div class="software-track"><div class="software-group">{apps}</div><div class="software-group" aria-hidden="true">{apps}</div></div></div>'
 
 page('','Portfolio',home())
 page('projects','Projects',board())

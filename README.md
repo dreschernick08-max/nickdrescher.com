@@ -19,3 +19,8 @@ In content.json besitzt jedes Projekt einen stabilen slug / anchor, name, title,
 
 ## Hinweise
 Die alten BTS-Zuordnungen wurden aus der vorherigen Version übernommen und beruhen teilweise auf visueller Zuordnung. Nicht zuordenbare Bilder bleiben im bestehenden BTS-Archiv, das unter Info & Kontakt verlinkt ist. Die zwei Urkunden und das Verleihungsfoto für Das Spiel der Rente stammen aus Nicks Upload. Der Preis ist als Auszeichnung für den Film/das Team angegeben, nicht als persönlicher Einzelpreis. Die Bilder sind in voller Auflösung vergrößerbar. Vor einer öffentlichen Veröffentlichung bitte Bildrechte sowie Namen/Unterschriften auf den Urkunden, Kontaktdaten und Rechtstexte prüfen. Die Rechtstexte wurden übernommen, nicht rechtlich geprüft. YouTube-Wiedergabe hängt von externer Verfügbarkeit ab.
+
+## Software und Glass-Navigation
+Die Software-Leiste nutzt zwei identische Laufgruppen für eine nahtlose Bewegung. Der Glass-Schalter kann auf Desktop und Mobilgeräten zu einem anderen Tab gezogen werden; Loslassen öffnet den gewählten Bereich.
+
+ChatGPT/OpenAI icon: Bootstrap Icons (MIT), https://icons.getbootstrap.com/icons/openai/.
