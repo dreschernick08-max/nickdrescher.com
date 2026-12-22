@@ -130,7 +130,3 @@ if (track) {
  setActive(hash<0?0:hash,false);
 }
 
-if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const main=document.querySelector('#main');
-  if (main && main.animate) main.animate([{opacity:0,transform:'translateY(10px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
-}

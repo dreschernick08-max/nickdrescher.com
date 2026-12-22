@@ -296,20 +296,13 @@ a:focus-visible,button:focus-visible{outline-color:var(--text)}
 .close-icon::before,.close-icon::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:1.6px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 .close-icon::after{transform:translate(-50%,-50%) rotate(-45deg)}
 
-/* Motion system — a persistent shell with short, restrained, content-led transitions. */
+/* Crossfade only: never animate element geometry between differently sized pages. */
 @view-transition{navigation:auto}
-.header{view-transition-name:portfolio-header}
-.footer{view-transition-name:portfolio-footer}
-#main{view-transition-name:portfolio-main}
-::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-::view-transition-old(root),::view-transition-new(root),
-::view-transition-old(portfolio-header),::view-transition-new(portfolio-header),
-::view-transition-old(portfolio-footer),::view-transition-new(portfolio-footer){animation-duration:.18s}
-::view-transition-old(portfolio-main){animation:page-out .24s cubic-bezier(.4,0,.7,1) both}
-::view-transition-new(portfolio-main){animation:page-in .46s .04s var(--ease) both}
-@keyframes page-out{to{opacity:0;transform:translateY(-8px);filter:blur(3px)}}
-@keyframes page-in{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-@supports not (view-transition-name:portfolio-main){#main{animation:page-in .48s var(--ease) both}}
+::view-transition-group(root){animation-duration:.18s}
+::view-transition-old(root){animation:page-out .15s ease both}
+::view-transition-new(root){animation:page-in .18s ease both}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0}to{opacity:1}}
 .header nav a,.footer a,.archive-link{position:relative;text-decoration:none!important}
 .header nav a::after,.footer a::after,.archive-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .36s var(--ease)}
 .header nav a:is(:hover,:focus-visible)::after,.footer a:is(:hover,:focus-visible)::after,.archive-link:is(:hover,:focus-visible)::after{transform:scaleX(1);transform-origin:left}
@@ -324,18 +317,18 @@ a:focus-visible,button:focus-visible{outline-color:var(--text)}
 .film-meta .social-icon{width:34px;height:34px}
 .film-meta .social-icon svg{width:19px;height:19px}
 .film-meta{align-items:center}
-.modal[open],.image-modal[open]{animation:window-in .42s var(--ease) both}
-.modal[open]::backdrop,.image-modal[open]::backdrop{animation:backdrop-in .32s ease both}
+.modal[open],.image-modal[open]{animation:window-in .22s ease both}
+.modal[open]::backdrop,.image-modal[open]::backdrop{animation:backdrop-in .22s ease both}
 .modal[open].closing,.image-modal[open].closing{animation:window-out .20s cubic-bezier(.4,0,1,1) both;pointer-events:none}
 .modal[open].closing::backdrop,.image-modal[open].closing::backdrop{animation:backdrop-out .20s ease both}
-@keyframes window-in{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@keyframes window-out{to{opacity:0;transform:translateY(8px) scale(.99);filter:blur(2px)}}
+@keyframes window-in{from{opacity:0}to{opacity:1}}
+@keyframes window-out{to{opacity:0}}
 @keyframes backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes backdrop-out{to{opacity:0}}
 .close{transition:background .3s,transform .3s var(--ease)}
 .close:active{transform:scale(.9)}
 .image-modal img.image-change{animation:image-in .25s var(--ease) both}
-@keyframes image-in{from{opacity:.55;filter:blur(3px)}to{opacity:1;filter:none}}
+@keyframes image-in{from{opacity:.55}to{opacity:1}}
 .bts-image img{transition:filter .35s var(--ease)}
 @media(hover:hover) and (pointer:fine){.bts-image:hover img{filter:brightness(.78)}}
 .bts-image:active img{filter:brightness(.75)}
