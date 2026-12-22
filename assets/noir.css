@@ -103,7 +103,7 @@ body.noir-page{position:relative;background:radial-gradient(ellipse at 9% 40%,#3
 @media(max-width:760px){.software span{display:block}}
 
 /* More open title typography and an editorial, portrait-led contact panel. */
-.hero-copy h1{letter-spacing:-.037em}
+.hero-copy h1{letter-spacing:-.055em}
 .hero-copy .hero-aka{font-weight:inherit;letter-spacing:-.025em}
 .noir-page .info-modal{width:min(1120px,calc(100vw - 48px));border-radius:20px;background:linear-gradient(145deg,#252628,#151618 75%);box-shadow:0 30px 100px #000b,inset 0 1px 1px #ffffff18}
 .noir-page .info-modal .modal-header{background:#242527b8;backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%)}
@@ -128,3 +128,13 @@ body.noir-page{position:relative;background:radial-gradient(ellipse at 9% 40%,#3
  .noir-page .contact-portrait img{mask-image:linear-gradient(90deg,transparent 0%,#0007 23%,#000 48%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0007 23%,#000 48%)}
 }
 @media(max-width:760px){.noir-page .contact-portrait{height:clamp(240px,88vw,390px)}}
+/* Balance the portrait and text without letting lines cross the silhouette. */
+@media(min-width:1001px){
+ .noir-page .contact-layout{grid-template-columns:minmax(0,53%) minmax(0,47%)}
+ .noir-page .contact-portrait{left:43%;right:0}
+ .noir-page .contact-portrait img{width:103%;mask-image:linear-gradient(90deg,transparent 0%,#0005 14%,#000 34%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0005 14%,#000 34%)}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .noir-page .contact-layout{grid-template-columns:minmax(0,55%) minmax(0,45%)}
+ .noir-page .contact-portrait{left:45%;right:0}
+}
