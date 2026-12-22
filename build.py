@@ -26,13 +26,16 @@ def socials():
 bio=(D['about'][0].replace('<p>','<p>Hi, ich bin Nick Drescher, ',1)+''.join(D['about'][1:])).replace('<br/><br/>','')
 info=f'<div class="info-content"><h2 id="info-title">Nick Drescher</h2><div class="bio">{bio}</div>{socials()}</div>'
 
-def page(key,title,body,board=False):
+def page(key,title,body):
     prefix='../' if key else './'
     home=prefix+'index.html'
+    links=[('','index.html','Home'),('projects','projects/index.html','Projects'),('photo','photo/index.html','Photos'),('bts','bts/index.html','BTS')]
+    nav=''.join(f'<a href="{prefix}{url}" class="glass-control{" current" if key==name else ""}"{" aria-current=page" if key==name else ""}>{label}</a>' for name,url,label in links)
+    body_class='noir-page noir-'+(key or 'home')+(' content-page' if key else '')
     html=f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#181818"><meta name="description" content="Filmportfolio von Nick Drescher."><title>{e(title)} | Nick Drescher</title><link rel="icon" href="{prefix}assets/images/logo.png"><link rel="stylesheet" href="{prefix}assets/gallery.css?v=polish6"><script src="{prefix}assets/gallery.js?v=polish6" defer></script></head>
-<body class="{"board-page" if board else "content-page"}">
-<header class="header"><a class="brand" href="{home}" aria-label="Nick Drescher – Startseite"><img src="{prefix}assets/images/logo.png" width="38" height="38" alt=""><span>Nick Drescher</span></a><nav aria-label="Navigation"><a href="{prefix}photo/index.html">Foto</a><a class="info-link" href="{prefix}contact/index.html" data-info>Info & Kontakt</a></nav></header>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0e10"><meta name="description" content="Filmportfolio von Nick Drescher."><title>{e(title)} | Nick Drescher</title><link rel="icon" href="{prefix}assets/images/logo.png"><link rel="stylesheet" href="{prefix}assets/gallery.css?v=noir1"><script src="{prefix}assets/gallery.js?v=noir1" defer></script><link rel="stylesheet" href="{prefix}assets/noir.css?v=noir1"><script src="{prefix}assets/noir.js?v=noir1" defer></script></head>
+<body class="{body_class}">
+<header class="header"><a class="brand" href="{home}" aria-label="Nick Drescher – Startseite"><img src="{prefix}assets/images/logo.png" alt="Nick Drescher"></a><nav class="glass-nav" aria-label="Navigation">{nav}</nav><a class="glass-control glass-contact" href="{prefix}contact/index.html" aria-label="Contact" data-info>Contact <span aria-hidden="true">↗</span></a></header>
 <main id="main">{body.replace('@/',prefix)}</main>
 <footer class="footer"><div><a href="{prefix}impressum/index.html">Impressum</a><a href="{prefix}datenschutz/index.html">Datenschutz</a></div></footer>
 <dialog id="project-dialog" class="modal" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title"></h2><button class="close" type="button" data-close aria-label="Projekt schließen"><span class="close-icon" aria-hidden="true"></span></button></div><div class="modal-content" id="project-content"></div></dialog>
@@ -50,7 +53,7 @@ def board():
         target='@/'+local if local else 'https://www.youtube.com/watch?v='+e(p['id'])
         imgpath=p.get('cover',p['image'])
         anchor=e(p.get("anchor","project-"+p["slug"]))
-        cards.append(f'<a id="{anchor}" class="cover{" active" if i==1 else ""}" href="{target}" data-project="{i}" data-title="{title}" data-category="{cat}" data-year="{year}" aria-label="{title} öffnen">{img(imgpath,title,True)}<span class="cover-action" aria-hidden="true">↗</span></a>')
+        cards.append(f'<a id="{anchor}" class="noir-project-card" href="{target}" data-project="{i}" data-title="{title}" data-category="{cat}" data-year="{year}" aria-label="{title} öffnen"><div class="noir-project-image">{img(imgpath,title,True)}</div><div class="noir-caption"><div><strong>{title}</strong><span>{cat} · {year}</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>')
         bts=''.join(f'<button class="bts-image" type="button" data-image aria-label="{title} – BTS-Bild {j+1} vergrößern">{img(path,title+" – Behind the Scenes")}</button>' for j,path in enumerate(p['bts']))
         bts=f'<section class="bts-section"><h3>Behind the Scenes</h3><div class="bts-grid">{bts}</div></section>' if bts else ''
         awards=p.get('awards',[])
@@ -63,19 +66,20 @@ def board():
         else:
             player=f'<div class="player" data-video="{e(p["id"])}">{img(p["image"],title,True)}<button type="button" class="play-button" data-play><span class="play-mark" aria-hidden="true">▶</span> Film ansehen</button></div><div class="film-meta"><span>{e(p["title"])}</span>{social_link("youtube",target,"Auf YouTube ansehen")}</div><p class="privacy-note">YouTube wird erst beim Klick auf „Film ansehen“ geladen.</p>'
         templates.append(f'<template id="film-{i}">{player}{note}{bts}{award_html}</template>')
-    first=D['projects'][0]
-    return f'''<h1 class="sr-only">Filmportfolio – Nick Drescher</h1>
-    <div class="gallery-shell" id="gallery">
-      <div class="track" id="track" tabindex="0" aria-label="Projektgalerie. Projekt anklicken oder mit Pfeiltasten auswählen.">{''.join(cards)}</div>
-      <div class="gallery-bottom"><div class="current-work" aria-live="polite"><h2 id="work-title">{e(first['name'])}</h2><div id="work-details">{e(first['category'])} / {first['year']}</div></div><div class="controls"><span id="position">01 / {n:02}</span><button id="prev" type="button" aria-label="Vorheriges Projekt">←</button><button id="next" type="button" aria-label="Nächstes Projekt">→</button></div></div>
-    </div>{''.join(templates)}'''
+    return f'<div class="noir-page-title"><h1>Selected <em>work.</em></h1><p>Film, Motion &amp; 3D</p></div><div class="noir-project-grid">{"".join(cards)}</div>{"".join(templates)}'
 
-page('','Portfolio',board(),True)
-page('projects','Portfolio',board(),True)
+def home():
+    links=''.join(social_link(name,D['social'][name],label) for name,label in [('instagram','Instagram'),('linkedin','LinkedIn'),('youtube','YouTube')] if D['social'].get(name))
+    software=[('davinci-resolve.svg','DaVinci Resolve'),('blender.svg','Blender'),('after-effects.svg','After Effects'),('photoshop.svg','Photoshop'),('premiere-pro.svg','Premiere Pro'),('cinema-4d.svg','Cinema 4D')]
+    apps=''.join(f'<div class="software"><img src="@/assets/software/{f}" alt="{n}"><span>{n}</span></div>' for f,n in software)
+    return f'<section class="noir-hero"><div class="hero-copy"><h1>Nick Drescher<span>aka <em>nick.grafik.</em></span></h1><p>Film. Fotografie. Visuelle Gestaltung.</p><a class="glass-control glass-cta" href="@/projects/index.html">Explore my work <span aria-hidden="true">↗</span></a></div><div class="hero-socials">{links}</div></section><div class="software-row" aria-label="Software">{apps}</div>'
+
+page('','Portfolio',home())
+page('projects','Projects',board())
 page('contact','Kontakt',info.replace('id="info-title"','id="contact-title"'))
-# Keep old direct gallery links usable, without adding them to the new navigation.
+# Photo and behind-the-scenes archives retain their existing images and routes.
 for k,title,paths in [('photo','Fotografie',D['photo']+[D['portrait']]),('bts','Behind the Scenes',D['bts'])]:
-    page(k,title,'<h1 class="page-title">'+title+'</h1><div class="bts-grid archive-grid">'+''.join(f'<button type="button" class="bts-image" data-image aria-label="Bild {i+1} vergrößern">{img(p,title)}</button>' for i,p in enumerate(paths))+'</div>')
+    page(k,title,'<div class="noir-page-title"><h1>'+('Photography.' if k=='photo' else 'Behind the scenes.')+'</h1></div><div class="bts-grid archive-grid noir-photo-grid">'+''.join(f'<button type="button" class="bts-image" data-image aria-label="Bild {i+1} vergrößern">{img(p,title)}</button>' for i,p in enumerate(paths))+'</div>')
 for k in L:page(k,k.capitalize(),L[k])
 images=sorted(str(p.relative_to(R)) for p in (R/'assets/images').glob('*') if p.is_file())
 (R/'assets/image-list.js').write_text('window.PORTFOLIO_IMAGES = '+json.dumps(images)+';')
