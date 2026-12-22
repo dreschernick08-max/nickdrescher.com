@@ -338,3 +338,24 @@ a:focus-visible,button:focus-visible{outline-color:var(--text)}
  .modal[open],.image-modal[open],.modal[open]::backdrop,.image-modal[open]::backdrop{animation:none!important}
  #main{animation:none!important}
 }
+
+/* Quiet tonal background and a local, light-like halo behind the selected work. */
+body,.board-page{
+ background:radial-gradient(ellipse at 48% 40%,#252628 0%,#1b1c1e 36%,#121315 76%,#101113 100%);
+ background-attachment:fixed;
+}
+.modal,.board-page dialog,.image-modal,.board-page .image-modal{
+ background:linear-gradient(145deg,#222326,#151618 75%);
+}
+.board-page{isolation:isolate}
+.board-page::before{
+ content:"";position:fixed;z-index:-1;pointer-events:none;
+ left:var(--glow-x,50%);top:var(--glow-y,50%);
+ width:min(660px,78vw);height:min(580px,72vh);
+ transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse at center,rgba(230,235,245,.25) 0%,rgba(196,207,225,.12) 34%,rgba(170,182,202,.035) 58%,transparent 73%);
+ opacity:0;
+ transition:opacity .42s ease,left .72s var(--ease),top .72s var(--ease);
+}
+.board-page.has-project-glow::before{opacity:1}
+@media(prefers-reduced-motion:reduce){.board-page::before{transition:none!important}}

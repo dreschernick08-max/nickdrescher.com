@@ -86,6 +86,28 @@ if (track) {
  const prev = document.querySelector('#prev'), next = document.querySelector('#next');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const mobile = matchMedia('(max-width: 760px)');
+ // The halo is behind the entire gallery, so covers can widen without clipping it.
+ let glowCard = null;
+ const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
+ function placeGlow() {
+   if (!glowCard || !fineHover.matches || mobile.matches) return;
+   const box=glowCard.getBoundingClientRect();
+   document.body.style.setProperty('--glow-x', box.left+box.width/2+'px');
+   document.body.style.setProperty('--glow-y', box.top+box.height/2+'px');
+   document.body.classList.add('has-project-glow');
+ }
+ function lightProject(card){glowCard=card;placeGlow();}
+ function clearGlow(){glowCard=null;document.body.classList.remove('has-project-glow');}
+ track.addEventListener('pointerleave',clearGlow);
+ track.addEventListener('focusout',e=>{if(!track.contains(e.relatedTarget))clearGlow();});
+ track.addEventListener('transitionend',e=>{if(e.propertyName==='flex-grow')placeGlow();});
+ window.addEventListener('resize',()=>{if(mobile.matches)clearGlow();else placeGlow();},{passive:true});
+ project.addEventListener('close',clearGlow);
+ cards.forEach(card=>{
+   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')lightProject(card);});
+   card.addEventListener('focus',()=>{if(card.matches(':focus-visible'))lightProject(card);});
+   card.addEventListener('click',clearGlow);
+ });
  let active = -1, wheelTime = 0;
  function setActive(i, preview=false){
    i=Math.max(0,Math.min(cards.length-1,i));
