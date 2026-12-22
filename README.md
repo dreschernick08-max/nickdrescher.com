@@ -4,7 +4,7 @@
 ZIP vollständig entpacken und index.html öffnen. Für YouTube und eine zuverlässige Videowiedergabe die Seite über HTTPS oder einen lokalen Webserver öffnen (z.B. python3 -m http.server 8000). Die Seite ist als statische Website fertig gebaut; keine npm-Installation, keine externen Bibliotheken und kein Build-Schritt zum Hosten nötig.
 
 ## Navigation
-- Schmale, hochformatige Projektvorschauen in einem kompakten Streifen. Am Desktop sind alle sieben Projekte sichtbar; beim Hover weitet sich eine Vorschau sanft, skaliert leicht in der Höhe und zoomt ins Motiv. Alle öffentlichen Seiten und Projektfenster nutzen denselben dunkelgrauen Hintergrund. Auf dem Handy horizontal wischen oder die Pfeilbuttons verwenden.
+- Schmale, hochformatige Projektvorschauen in einem kompakten Streifen. Am Desktop sind alle sieben Projekte sichtbar; beim Hover weitet sich eine Vorschau sanft, skaliert leicht in der Höhe und zoomt ins Motiv. Alle öffentlichen Seiten und Projektfenster nutzen denselben dunkelgrauen Hintergrund. Auf dem Handy sind alle sieben Projekte ohne horizontales Wischen oder Scrollen gleichzeitig sichtbar: vier oben, drei unten; im Querformat ein Streifen.
 - Ein Klick auf das Werk öffnet das Projektfenster. Videos stehen zuerst, darunter die zugeordneten BTS-Bilder und ggf. Auszeichnungen. Bilder lassen sich vergrößern. Esc oder × schließt das Fenster.
 - Spider-Man ist ein lokales MP4 (Originalbild H.264, Audio AAC), die übrigen sechs Filme behalten ihre bisherigen YouTube-IDs. YouTube wird erst nach zusätzlichem Klick geladen; der Player wird beim Schließen entfernt.
 - Fotografie, Vorstellung, Kontakt und die bestehenden rechtlichen Seiten bleiben erreichbar. Die alten Projektanker #project-1 bis #project-6 bleiben unverändert.

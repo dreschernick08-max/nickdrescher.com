@@ -225,15 +225,22 @@ body:has(dialog[open]){overflow:hidden}.image-modal button:focus-visible{outline
 .board-page dialog{color-scheme:light}
 .board-page .image-modal{color-scheme:dark}
 @media(max-width:760px){
- .board-page .gallery-shell{--slat-height:clamp(175px,30dvh,265px);padding-inline:0;width:100%}
- .board-page .track{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;gap:3px;padding:0 var(--edge);touch-action:pan-x pinch-zoom}
- .board-page .cover,.board-page .cover.is-preview{flex:0 0 clamp(69px,21vw,120px);width:clamp(69px,21vw,120px);scroll-snap-align:center;transition:none}
+ .board-page .gallery-shell{--slat-height:min(48dvh,360px,calc(max(120px,100dvh - 190px)));padding-inline:var(--edge);width:100%}
+ .board-page .track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;padding:0;overflow:hidden;touch-action:manipulation;scroll-snap-type:none}
+ .board-page .cover,.board-page .cover.is-preview{grid-column:span 2;width:100%;height:100%;min-height:0;scroll-snap-align:none;transition:none}
+ .board-page .cover:nth-child(5){grid-column:2 / span 2}
+ .board-page .cover:nth-child(6){grid-column:4 / span 2}
+ .board-page .cover:nth-child(7){grid-column:6 / span 2}
  .board-page .track:has(.cover.is-preview) .cover:not(.is-preview) img{filter:none}
- .board-page .gallery-bottom{width:auto;margin:16px var(--edge) 0}
+ .board-page .gallery-bottom{margin:14px 0 0;width:100%;gap:8px}
  .board-page #work-title{font-size:19px;overflow-wrap:anywhere}
  .board-page #work-details{font-size:10px}
  .board-page #position{display:none}
  .board-page .cover-action{display:none}
+}
+@media(max-width:760px) and (orientation:landscape) and (max-height:500px){
+ .board-page .track{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+ .board-page .track .cover:nth-child(n){grid-column:auto}
 }
 @media(max-height:500px) and (orientation:landscape){
  .board-page .gallery-shell{--slat-height:clamp(110px,40dvh,190px)}

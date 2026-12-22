@@ -67,22 +67,21 @@ imageDialog.addEventListener('close', () => imageDialog.querySelector('img').rem
 const initial = document.getElementById(location.hash.slice(1));
 if (initial?.matches('[data-project]') && project.showModal) openProject(initial);
 
-// A compact gallery: every project is visible on desktop. Hover or keyboard
-// selection gently widens a single panel, without scaling or moving the image vertically.
+// Every project stays visible on desktop and mobile. Desktop hover still previews a panel.
 const track = document.querySelector('#track');
 if (track) {
  const cards = [...track.querySelectorAll('.cover')];
  const prev = document.querySelector('#prev'), next = document.querySelector('#next');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const mobile = matchMedia('(max-width: 760px)');
- let active = -1, raf = 0, drag = null, suppress = false, autoScroll = 0, wheelTime = 0;
- function setActive(i, preview=false, scroll=false){
+ let active = -1, wheelTime = 0;
+ function setActive(i, preview=false){
    i=Math.max(0,Math.min(cards.length-1,i));
    const changed=active!==i;
    active=i;
    cards.forEach((card,j)=>{
      card.classList.toggle('active',j===i);
-     card.classList.toggle('is-preview',preview&&j===i);
+     card.classList.toggle('is-preview',preview&&!mobile.matches&&j===i);
    });
    const card=cards[i];
    document.querySelector('#work-title').textContent=card.dataset.title;
@@ -93,55 +92,28 @@ if (track) {
       const meta=document.querySelector('.current-work');
       meta.classList.remove('changed');void meta.offsetWidth;meta.classList.add('changed');
    }
-   if(scroll&&mobile.matches){
-     autoScroll=performance.now()+650;
-     const r=track.getBoundingClientRect(),b=card.getBoundingClientRect();
-     track.scrollBy({left:b.left+b.width/2-r.left-r.width/2,behavior:motion.matches?'instant':'smooth'});
-   }
- }
- function nearest(){
-   const center=track.getBoundingClientRect().left+track.clientWidth/2;
-   let ix=0,dist=Infinity;
-   cards.forEach((card,i)=>{const b=card.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-center);if(d<dist){dist=d;ix=i;}});
-   return ix;
  }
  cards.forEach((card,i)=>{
-   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!drag&&!mobile.matches)setActive(i,true);});
-   card.addEventListener('focus',()=>setActive(i,!mobile.matches,true));
+   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!mobile.matches)setActive(i,true);});
+   card.addEventListener('focus',()=>setActive(i,!mobile.matches));
    card.addEventListener('click',()=>setActive(i,false));
  });
- track.addEventListener('pointerleave',()=>{if(!drag)cards.forEach(c=>c.classList.remove('is-preview'));});
+ track.addEventListener('pointerleave',()=>{cards.forEach(c=>c.classList.remove('is-preview'));});
  track.addEventListener('focusout',e=>{if(!track.contains(e.relatedTarget))cards.forEach(c=>c.classList.remove('is-preview'));});
- prev.addEventListener('click',()=>setActive(active-1,true,true));
- next.addEventListener('click',()=>setActive(active+1,true,true));
+ prev.addEventListener('click',()=>setActive(active-1,true));
+ next.addEventListener('click',()=>setActive(active+1,true));
  document.addEventListener('keydown',e=>{
    if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey)return;
    if(['ArrowLeft','ArrowRight'].includes(e.key)){
-     e.preventDefault();setActive(active+(e.key==='ArrowRight'?1:-1),true,true);
+     e.preventDefault();setActive(active+(e.key==='ArrowRight'?1:-1),true);
    }
  });
  track.addEventListener('wheel',e=>{
    if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
    if(!mobile.matches){e.preventDefault();const now=performance.now();if(Math.abs(e.deltaY)>3 && now-wheelTime>270){wheelTime=now;setActive(active+Math.sign(e.deltaY),true);}}
-   else{e.preventDefault();track.scrollLeft+=e.deltaY;}
  },{passive:false});
- track.addEventListener('scroll',()=>{
-   if(!mobile.matches||performance.now()<autoScroll)return;
-   if(!raf)raf=requestAnimationFrame(()=>{raf=0;setActive(nearest(),false);});
- },{passive:true});
- track.addEventListener('pointerdown',e=>{
-   if(!mobile.matches||e.pointerType!=='mouse'||e.button!==0)return;
-   drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false};suppress=false;
- });
- track.addEventListener('pointermove',e=>{
-   if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;
-   if(!drag.moved&&Math.abs(dx)>7){drag.moved=true;track.setPointerCapture(e.pointerId);}
-   if(drag.moved){track.scrollLeft=drag.left-dx;e.preventDefault();}
- });
- function endDrag(e){if(!drag||drag.id!==e.pointerId)return;if(drag.moved){suppress=true;setActive(nearest(),false,true);setTimeout(()=>suppress=false,250);}drag=null;}
- track.addEventListener('pointerup',endDrag);track.addEventListener('pointercancel',endDrag);
  track.addEventListener('dragstart',e=>e.preventDefault());
- track.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopPropagation();suppress=false;}},{capture:true});
+ mobile.addEventListener('change',()=>setActive(active,false));
  const hash=cards.findIndex(c=>c.id===location.hash.slice(1));
- setActive(hash<0?0:hash,false,hash>=0);
+ setActive(hash<0?0:hash,false);
 }
