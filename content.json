@@ -22,7 +22,8 @@
     "assets/images/photo-17.jpg",
     "assets/images/photo-18.jpg",
     "assets/images/photo-19.jpg",
-    "assets/images/photo-20.jpg"
+    "assets/images/photo-20.jpg",
+    "assets/images/3d-gas-station.webp"
   ],
   "thumbnails": [
     "assets/images/thumbnails-01.jpg",
@@ -203,6 +204,10 @@
     "email": ""
   },
   "image_sizes": {
+    "assets/images/3d-gas-station.webp": [
+      1920,
+      1080
+    ],
     "assets/images/bts-08.jpg": [
       1600,
       1066
