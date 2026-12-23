@@ -37,6 +37,7 @@
     "assets/images/thumbnails-10.jpg"
   ],
   "bts": [
+    "assets/images/spider-man-bts.webp",
     "assets/images/bts-01.jpg",
     "assets/images/bts-02.jpg",
     "assets/images/bts-03.jpg",
@@ -66,6 +67,7 @@
       "image": "assets/images/spider-man-cover.jpg",
       "cover": "assets/images/spider-man-cover.jpg",
       "video": "assets/videos/spider-man.mp4",
+      "bts_videos": [{"src": "assets/videos/spider-man-bts-1.mp4", "aspect": "4/5"}, {"src": "assets/videos/spider-man-bts-2.mp4", "aspect": "16/9"}],
       "note": "",
       "bts": [
         "assets/images/spider-man-bts.webp"

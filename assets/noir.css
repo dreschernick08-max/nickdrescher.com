@@ -185,3 +185,14 @@ body.noir-page{position:relative;background:radial-gradient(ellipse at 9% 40%,#3
 .partner-mth{background-image:url('partners/mth.webp')}
 .partner-msb{background-image:url('partners/msb.webp');filter:url(#msb-white);background-size:45px auto}
 .partner-fourth{background-size:61px 61px}
+
+/* Vector UI arrows avoid the colored emoji presentation on iOS. */
+.ui-arrow,.ui-play,.ui-chevron{display:block;flex:none;color:inherit}
+.noir-page .glass-cta .ui-arrow,.noir-page .glass-contact .ui-arrow,.noir-page .project-arrow .ui-arrow{color:#f4f4f4}
+.noir-page .image-arrow{display:grid;place-items:center}
+.noir-page .image-arrow[hidden]{display:none}
+.noir-page .bts-video-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8.8889fr);gap:8px;align-items:start;margin-bottom:8px}
+.noir-page .bts-video{aspect-ratio:var(--video-ratio);background:#000;overflow:hidden;border-radius:4px;min-width:0}
+.noir-page .bts-video video{display:block;width:100%;height:100%;object-fit:contain}
+.noir-page .bts-video-grid+.bts-grid{margin-top:8px}
+@media(max-width:600px){.noir-page .bts-video-grid{grid-template-columns:minmax(0,1fr);gap:10px}.noir-page .bts-video:first-child{width:min(100%,400px);justify-self:center}}
