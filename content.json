@@ -64,8 +64,8 @@
       "title": "Meine erste Blender-Animation",
       "category": "3D Animation",
       "year": "2026",
-      "image": "assets/images/spider-man-cover.jpg",
-      "cover": "assets/images/spider-man-cover.jpg",
+      "image": "assets/images/spider-man-brand-new-day.jpg",
+      "cover": "assets/images/spider-man-brand-new-day.jpg",
       "video": "assets/videos/spider-man.mp4",
       "bts_videos": [{"src": "assets/videos/spider-man-bts-1.mp4", "aspect": "4/5"}, {"src": "assets/videos/spider-man-bts-2.mp4", "aspect": "16/9"}],
       "note": "",
@@ -454,6 +454,10 @@
     "assets/images/nick-portrait-cutout.png": [
       1359,
       1157
+    ],
+    "assets/images/spider-man-brand-new-day.jpg": [
+      910,
+      512
     ],
     "assets/images/spider-man-cover.jpg": [
       1600,
