@@ -23,7 +23,7 @@
     "assets/images/photo-18.jpg",
     "assets/images/photo-19.jpg",
     "assets/images/photo-20.jpg",
-    "assets/images/3d-gas-station.webp",
+    "assets/images/3d-gas-station-wide.webp",
     "assets/images/3d-porsche-racing.webp"
   ],
   "thumbnails": [
@@ -209,9 +209,9 @@
       2048,
       877
     ],
-    "assets/images/3d-gas-station.webp": [
-      1920,
-      1080
+    "assets/images/3d-gas-station-wide.webp": [
+      2048,
+      877
     ],
     "assets/images/bts-08.jpg": [
       1600,
