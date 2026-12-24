@@ -213,3 +213,28 @@ html{scrollbar-gutter:stable}
  .noir-home .hero-socials{bottom:8px}
  .noir-home .hero-copy{margin-top:-58px}
 }
+
+/* The navigation thumb is the only glass highlight. The four labels never draw
+   another glass surface, including during touch/active/hover states in Safari. */
+.noir-page .header .glass-nav.glass-ready a.glass-control,
+.noir-page .header .glass-nav.glass-ready a.glass-control:is(:hover,:active,:focus-visible,.current,.nav-preview){
+ background:transparent;
+ border-color:transparent;
+ box-shadow:none;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+ transform:none;
+ transition:color .15s ease;
+ -webkit-tap-highlight-color:transparent;
+ color:#c9c9c9;
+}
+.noir-page .header .glass-nav.glass-ready a.glass-control::before{content:none;display:none}
+.noir-page .header .glass-nav.glass-ready a.glass-control:is(.nav-preview,:hover,:focus-visible){color:#fff}
+.noir-page .header .glass-nav.glass-ready a.glass-control:focus-visible{outline:2px solid #fff9;outline-offset:-3px}
+.noir-page .glass-nav .glass-indicator{transform:translate3d(var(--pill-x,0px),0,0);will-change:transform,width}
+.noir-page .glass-nav.dragging-nav .glass-indicator{transition:none}
+.noir-page .glass-nav.dragging-nav a.glass-control{cursor:grabbing}
+.noir-page .glass-nav{user-select:none;-webkit-user-select:none}
+@media(hover:hover) and (pointer:fine){
+ .noir-page .glass-nav:not(.dragging-nav):hover .glass-indicator{box-shadow:inset 0 1px 3px #ffffff80,inset 0 -1px 3px #ffffff33,0 0 12px #ffffff16,0 4px 14px #0005}
+}

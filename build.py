@@ -19,12 +19,9 @@ def social_icon(name):
     return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">'+ICONS[name]+'</svg>'
 def social_link(name,url,label):
     return f'<a class="social-icon" href="{e(url,quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{e(label)}" title="{e(label)}">{social_icon(name)}</a>'
-def socials():
-    links=''.join(social_link(name,D['social'][name],label) for name,label in [('instagram','Instagram'),('linkedin','LinkedIn'),('youtube','YouTube')] if D['social'].get(name))
-    return f'<div class="contact-links">{links}</div>'
 
 bio=(D['about'][0].replace('<p>','<p>Hi, ich bin Nick Drescher, ',1)+''.join(D['about'][1:])).replace('<br/><br/>','')
-info=f'<div class="info-content contact-layout"><div class="contact-copy"><h2 id="info-title">Nick Drescher</h2><div class="bio">{bio}</div>{socials()}</div><div class="contact-portrait"><img src="@/assets/images/nick-portrait-cutout.png" alt="Nick Drescher – Schwarz-Weiß-Porträt" width="1359" height="1157" loading="lazy" decoding="async"></div></div>'
+info=f'<div class="info-content contact-layout"><div class="contact-copy"><h2 id="info-title">Nick Drescher</h2><div class="bio">{bio}</div></div><div class="contact-portrait"><img src="@/assets/images/nick-portrait-cutout.png" alt="Nick Drescher – Schwarz-Weiß-Porträt" width="1359" height="1157" loading="lazy" decoding="async"></div></div>'
 
 def page(key,title,body):
     prefix='../' if key else './'
@@ -33,7 +30,7 @@ def page(key,title,body):
     nav=''.join(f'<a href="{prefix}{url}" class="glass-control{" current" if key==name else ""}"{" aria-current=page" if key==name else ""}>{label}</a>' for name,url,label in links)
     body_class='noir-page noir-'+(key or 'home')+(' content-page' if key else '')
     html=f'''<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0e10"><meta name="description" content="Filmportfolio von Nick Drescher."><title>{e(title)} | Nick Drescher</title><link rel="icon" href="{prefix}assets/images/logo.png"><link rel="stylesheet" href="{prefix}assets/gallery.css?v=noir3"><script src="{prefix}assets/gallery.js?v=noir3" defer></script><link rel="stylesheet" href="{prefix}assets/noir.css?v=noir10"><script src="{prefix}assets/noir.js?v=noir10" defer></script></head>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0e10"><meta name="description" content="Filmportfolio von Nick Drescher."><title>{e(title)} | Nick Drescher</title><link rel="icon" href="{prefix}assets/images/logo.png"><link rel="stylesheet" href="{prefix}assets/gallery.css?v=noir3"><script src="{prefix}assets/gallery.js?v=noir3" defer></script><link rel="stylesheet" href="{prefix}assets/noir.css?v=noir11"><script src="{prefix}assets/noir.js?v=noir11" defer></script></head>
 <body class="{body_class}">
 <header class="header"><a class="brand" href="{home}" aria-label="Nick Drescher – Startseite"><img src="{prefix}assets/images/logo.png" alt="Nick Drescher"></a><nav class="glass-nav" aria-label="Navigation"><span class="glass-indicator" aria-hidden="true"></span>{nav}</nav><a class="glass-control glass-contact" href="{prefix}contact/index.html" aria-label="Contact" data-info>Contact <span aria-hidden="true"><svg class="ui-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></header>
 <main id="main">{body.replace('@/',prefix)}</main>
