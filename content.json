@@ -7,13 +7,13 @@
     "assets/images/photo-02.jpg",
     "assets/images/photo-03.jpg",
     "assets/images/photo-04.jpg",
-    "assets/images/photo-05.jpg",
     "assets/images/photo-06.jpg",
     "assets/images/photo-07.jpg",
     "assets/images/photo-08.jpg",
     "assets/images/photo-09.jpg",
     "assets/images/photo-10.jpg",
     "assets/images/photo-11.jpg",
+    "assets/images/still-werkstatt.webp",
     "assets/images/photo-12.jpg",
     "assets/images/photo-13.jpg",
     "assets/images/photo-14.jpg",
@@ -69,7 +69,16 @@
       "image": "assets/images/spider-man-brand-new-day.jpg",
       "cover": "assets/images/spider-man-brand-new-day.jpg",
       "video": "assets/videos/spider-man.mp4",
-      "bts_videos": [{"src": "assets/videos/spider-man-bts-1.mp4", "aspect": "4/5"}, {"src": "assets/videos/spider-man-bts-2.mp4", "aspect": "16/9"}],
+      "bts_videos": [
+        {
+          "src": "assets/videos/spider-man-bts-1.mp4",
+          "aspect": "4/5"
+        },
+        {
+          "src": "assets/videos/spider-man-bts-2.mp4",
+          "aspect": "16/9"
+        }
+      ],
       "note": "",
       "bts": [
         "assets/images/spider-man-bts.webp"
@@ -129,8 +138,8 @@
       "year": "2026",
       "cover": "assets/images/gallery-das-spiel-der-rente.jpg",
       "awards": [
-        "assets/images/rente-urkunde-1.webp",
-        "assets/images/rente-urkunde-2.webp",
+        "assets/images/rente-urkunde-schulfilmpreis-redacted.webp",
+        "assets/images/rente-urkunde-leistung-redacted.webp",
         "assets/images/rente-preisverleihung.webp"
       ],
       "award_text": "Potsdamer Schulfilmpreis 2026 – Bester Film außerhalb der Kategorien (Auszeichnung für den Film / das Team).",
@@ -240,10 +249,6 @@
     "assets/images/photo-12.jpg": [
       1600,
       900
-    ],
-    "assets/images/photo-05.jpg": [
-      1600,
-      845
     ],
     "assets/images/bts-12.jpg": [
       1600,
@@ -493,10 +498,6 @@
       1280,
       720
     ],
-    "assets/images/rente-urkunde-2.webp": [
-      1028,
-      1524
-    ],
     "assets/images/nick-complete-shoulders.png": [
       1312,
       1199
@@ -505,13 +506,21 @@
       1536,
       2048
     ],
-    "assets/images/rente-urkunde-1.webp": [
-      988,
-      1440
-    ],
     "assets/images/camera-hand.png": [
       1024,
       1536
+    ],
+    "assets/images/rente-urkunde-schulfilmpreis-redacted.webp": [
+      988,
+      1440
+    ],
+    "assets/images/rente-urkunde-leistung-redacted.webp": [
+      1028,
+      1524
+    ],
+    "assets/images/still-werkstatt.webp": [
+      2048,
+      1080
     ]
   },
   "hero_set": "assets/images/set-full.jpg",
