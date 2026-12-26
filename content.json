@@ -140,6 +140,7 @@
       "awards": [
         "assets/images/rente-urkunde-schulfilmpreis-redacted.webp",
         "assets/images/rente-urkunde-leistung-redacted.webp",
+        "assets/images/rente-projektbriefing.webp",
         "assets/images/rente-preisverleihung.webp"
       ],
       "award_text": "Potsdamer Schulfilmpreis 2026 – Bester Film außerhalb der Kategorien (Auszeichnung für den Film / das Team).",
@@ -521,6 +522,10 @@
     "assets/images/still-werkstatt.webp": [
       2048,
       1080
+    ],
+    "assets/images/rente-projektbriefing.webp": [
+      1748,
+      2480
     ]
   },
   "hero_set": "assets/images/set-full.jpg",

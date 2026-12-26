@@ -59,7 +59,7 @@ def board():
         awards=p.get('awards',[])
         award_html=''
         if awards:
-            award_html='<section class="bts-section award-section"><h3>Auszeichnungen</h3><p>'+e(p['award_text'])+'</p><div class="bts-grid awards-grid">'+''.join(f'<button class="bts-image" type="button" data-image aria-label="{label} vergrößern">{img(path,label)}</button>' for path,label in zip(awards,['Urkunde – Potsdamer Schulfilmpreis','Urkunde – herausragende filmische Leistung','Foto der Preisverleihung']))+'</div></section>'
+            award_html='<section class="bts-section award-section"><h3>Auszeichnungen</h3><p>'+e(p['award_text'])+'</p><div class="bts-grid awards-grid">'+''.join(f'<button class="bts-image" type="button" data-image aria-label="{label} vergrößern">{img(path,label)}</button>' for path,label in zip(awards,['Urkunde – Potsdamer Schulfilmpreis','Urkunde – herausragende filmische Leistung','Projektbriefing – Das Spiel der Rente','Foto der Preisverleihung']))+'</div></section>'
         note=f'<p class="note">{e(p["note"])}</p>' if p.get('note') else ''
         if local:
             player=f'<div class="player local-player"><video controls playsinline preload="metadata" poster="@/{p["image"]}" src="@/{local}?v=20261223" aria-label="{title}"></video></div><div class="film-meta"><span>{e(p["title"])}</span><span>{cat} / {year}</span></div>'
